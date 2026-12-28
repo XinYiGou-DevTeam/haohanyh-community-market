@@ -1,0 +1,19 @@
+{
+  "name": "haohanyh-community-market",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Haohanyh Harness 官方制作的开放插件市场，为每位使用用户提供非凡能力",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "new": "node scripts/new.mjs",
+    "index": "node scripts/catalog.mjs --write",
+    "test": "node scripts/catalog.mjs && node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2"
+  }
+}
