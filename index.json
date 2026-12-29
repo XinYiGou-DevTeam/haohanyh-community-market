@@ -36,6 +36,15 @@
       "source": "https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/plugins/plugin-demo.plugin.js",
       "author": "Haohanyh",
       "sha256": "663aee62fb26668c2533c173174abe56ad80da46d460619152f3b9478886f926"
+    },
+    {
+      "id": "haohanyh-harness-enhance",
+      "name": "Haohanyh Harness增强",
+      "version": "1.0.0",
+      "description": "管理远程 MCP 工具、按会话选择 Skills、整理会话并查看本地请求用量。需升级至支持「Harness增强」的宿主。",
+      "source": "https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/plugins/haohanyh-harness-enhance.plugin.js",
+      "author": "Haohanyh",
+      "sha256": "a399cd4d4ca66970fb6a5934a4fb12225ec553061001ed2f0c15c445e5c103df"
     }
   ]
 }

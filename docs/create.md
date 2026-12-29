@@ -59,6 +59,7 @@ definePlugin({
 
 - `definePlugin` 在顶层同步调用一次。宿主检查安装时也会执行顶层脚本，文件、网络和模型操作应放进明确触发的回调。
 - `tools` 里的 `inputSchema` 描述模型能传什么，`run` 返回供模型阅读的文字。`renderPage` 在独立页面运行，离开页面后实例会被销毁。插件可以只提供工具或只提供页面。
+- 如需在侧栏显示短标题，可给带 `renderPage` 的脚本添加 `pageTitle`。发布前请确认目标客户端支持该字段，详见[独立页面与官方增强权限](api.md#独立页面与官方增强权限)。
 - 如果要添加设置，参考[文字统计](../plugins/text-stats.plugin.js)的 `config`、`host.config` 和 `host.onChange`。要绘制对话卡片，请看[文件分析图表](../plugins/file-insights.plugin.js)和[接口说明](api.md)。
 
 ## 3. 在真实客户端试用

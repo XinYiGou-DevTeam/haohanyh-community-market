@@ -44,6 +44,11 @@ export function describe(bytes, id, author, names) {
   assert(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && plugin.id?.value === id, '文件名必须与插件 ID 一致')
   const version = label(plugin.version?.value, 48, 'version')
   assert(/^[0-9A-Za-z][0-9A-Za-z.+_-]*$/.test(version), '版本无效')
+  // pageTitle is only used after installation. Keep old clients' strict index format.
+  if (plugin.pageTitle) {
+    assert(plugin.renderPage, 'pageTitle 需要独立页面')
+    label(plugin.pageTitle.value, 80, 'pageTitle')
+  }
   const tools = plugin.tools ? plugin.tools.elements : []
   assert(Array.isArray(tools) && tools.length <= 16, 'tools 应为至多 16 项的数组')
   for (const key of ['renderPage', 'renderCard']) {

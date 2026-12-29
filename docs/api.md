@@ -22,6 +22,24 @@ definePlugin({
 - `run` 可返回字符串或 `{text, data?, card?: {width, height}}`，也可返回 Promise。模型只接收工具文本。`renderCard(result, host)` 使用 `result.data` 在当前 iframe 绘制。无绘制函数、无效尺寸或绘制失败时仍显示文本。只用 DOM 的 `textContent` 展示不可信数据。卡片可读当次结果、配置、主题、语言，可调整尺寸，不能使用文件、网络、存储、模型和草稿接口。离开视口会销毁，重新进入会重建。接触工作区的结果只在原会话仍绑定且获准访问原目录时动态绘制，其他情况下保留静态历史。
 - `config` 为字段数组，每项提供唯一 `key`、`label`（最长 100）、`type` 和合法 `default`。`text` 最长 2,048，`number` 可设 `min/max`，范围在 ±10¹² 内，`boolean` 用布尔值，`select` 提供 `options`，最多 64 个互异非空字符串，单项最多 128。更新后已失效的值回退到新默认值。文件安装依 ID 与摘要区分，远程按 ID 与规范化来源区分。
 
+## 独立页面与官方增强权限
+
+带 `renderPage(host)` 的插件可额外声明 `pageTitle: '工具箱'`。该字段为非空字符串，最多 80 个字符，仅用于侧栏和独立页面标题。省略时沿用 `name`。市场、安装确认和已安装列表始终使用完整名称。索引保留原字段集，页面标题由安装探测从脚本读取。旧版宿主严格检查清单，可能拒绝含新字段的插件，请先升级主程序。
+
+`permissions: { enhance: true }` 专供宿主审核过的官方增强发行文件，不可与其他权限组合。宿主核对来源、ID、版本、内置 SHA-256 以及当前安装授权，支持官方原始地址和字节完全一致的本地文件。修改任何字节均需重新审核和同步宿主支持。检测到远程脚本变化后原授权失效。启用前需用户确认，停用或卸载会撤销运行权限。
+
+增强页面和敏感操作由宿主实现。插件沙箱无法通过此声明获取数据库、模型密钥、任意网络转发或命令执行接口。普通插件仍使用下文的沙箱 API。MCP 使用浏览器直接连接，服务须允许当前网页来源、POST、Content-Type、Authorization、MCP-Protocol-Version 和 Mcp-Session-Id。使用会话的服务还需通过 Access-Control-Expose-Headers 暴露 Mcp-Session-Id，可允许 DELETE 用于结束会话。
+
+可导入下列 JSON。导入条目默认停用，导出为含 servers 数组的 JSON，省略凭据。服务端需支持工具发现。宿主只向模型声明能通过现有工具参数校验的工具，参数结构不兼容的工具可在页面查看。
+
+```json
+{
+  "mcpServers": {
+    "weather": { "type": "streamable-http", "url": "https://example.com/mcp" }
+  }
+}
+```
+
 ## 宿主接口
 
 权限由 `permissions` 逐项申请，默认拒绝。渲染和工具实例各自独立。使用 `host.onChange(callback)` 监听配置、语言和主题变化，返回取消监听函数。回调只重绘已有数据，避免重复调用模型或修改文件。

@@ -13,6 +13,14 @@ test('reads a page without executing its top-level code and hashes exact bytes',
   assert.notEqual(item.sha256, entry(source + '\n').sha256)
 })
 
+test('validates pageTitle without changing the legacy discovery index', () => {
+  const withTitle = value => source.replace('renderPage', 'pageTitle:' + value + ',renderPage')
+  assert.equal(entry(withTitle("'Harness增强'")).name, 'Demo')
+  for (const invalid of ["''", '123', 'dynamic', "'" + 'a'.repeat(81) + "'"]) {
+    assert.throws(() => entry(withTitle(invalid)), /pageTitle/)
+  }
+})
+
 test('rejects inconsistent IDs, missing entry points, invalid versions and malformed scripts', () => {
   for (const script of [source.replace('demo', 'other'), source.replace('renderPage', 'other'),
     source.replace("'1'", "'1 1'"), source + ';' + source, source + '\r\n', source + '(']) {
