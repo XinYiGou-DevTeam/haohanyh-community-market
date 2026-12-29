@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 ## Harness增强
 
-[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.0 · `haohanyh-harness-enhance`
+[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.1 · `haohanyh-harness-enhance`
 
 先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
@@ -32,7 +32,9 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 - **MCP** 添加受信任的公网 HTTPS Streamable HTTP 服务，按需填写 Bearer Token。导入 JSON 后先测试再启用。可查看工具参数、逐项停用工具。模型调用前需要确认目的地址和参数，结果会发送给模型。浏览器直连需要服务允许跨域请求，无法启动 stdio 进程。
 - **Skills** 可新建技能、点击「导入 SKILL.md」，或将单个 `SKILL.md` 或 `Skills.md` 拖入 Skills 页面。拖拽导入仅在此页生效，文件名不区分大小写。文件须为 UTF-8，大小不超过 256 KiB。松开后可预览和编辑，确认内容后点「保存」。在聊天输入区选择技能或移除已选项。仅把本会话选择且启用的正文作为用户指令送入模型，技能文件不提供额外授权。
 - **会话管理** 搜索标题，按模型、模式、日期筛选和排序，点击标题继续聊天。可重命名、导出选中会话，或在二次确认后删除。删除会影响本机原有会话，请先备份。
-- **用量统计** 查看请求、工具、图片和提供商上报的 Token，按日期等条件筛选后导出 CSV 或 JSON。可关闭记录，或手动补录首次启用前可核实的单次回答。估算单独显示，缺失用量标为未知。
+- **用量统计** 查看估算成本、总请求数、真实消耗 Tokens 和缓存命中率。展开可查看新增输入、输出、缓存写入和缓存命中。保留工具、MCP、图片和活跃会话计数。热力图按本地日期和模型用量显示品牌色渐变，点击日期可筛选请求。请求日志可自选列，也可按模型供应商或模型对比成本、成功率、速度与首字时间。筛选后可导出 CSV 或 JSON。可关闭记录，或手动补录首次启用前可核实的单次回答。
+
+成本按宿主内置参考价折算成人民币，缺少价格或输入、输出用量的请求不计入估算。缓存、速度和首字等未上报或无法还原的明细显示「—」。升级时请同时更新宿主与插件，保留本地增强数据即可继续查看原有记录。
 
 MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断开服务并停止增强功能。卸载时勾选删除私有数据会清除本地增强配置、凭据、技能和用量记录，保留聊天记录。参阅[权限与兼容性](docs/api.md#独立页面与官方增强权限)。
 

@@ -4,8 +4,8 @@ definePlugin({
   id: 'haohanyh-harness-enhance',
   name: 'Haohanyh Harness增强',
   pageTitle: 'Harness增强',
-  version: '1.0.0',
-  description: '管理远程 MCP 工具、按会话选择 Skills、整理会话并查看本地请求用量。需升级至支持「Harness增强」的宿主。',
+  version: '1.0.1',
+  description: '管理远程 MCP 工具、按会话选择 Skills、整理会话，通过模型热力图和请求日志查看用量、缓存命中率与估算成本。需配套新版宿主。',
   permissions: { enhance: true },
   renderPage(host) {
     const note = document.createElement('p')
