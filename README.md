@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 ## Harness增强
 
-[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.2 · `haohanyh-harness-enhance`
+[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.2.1 · `haohanyh-harness-enhance`
 
 先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
