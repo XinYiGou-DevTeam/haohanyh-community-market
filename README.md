@@ -2,7 +2,7 @@
 
 Haohanyh Harness 官方制作的开放插件市场，为每位使用用户提供非凡能力
 
-[试用插件](#第一次安装) · [制作插件](docs/create.md) · [提交插件](CONTRIBUTING.md) · [接口与权限](docs/api.md) · [查看市场索引](index.json)
+[试用插件](#第一次安装) · [Harness增强](#harness增强) · [制作插件](docs/create.md) · [提交插件](CONTRIBUTING.md) · [接口与权限](docs/api.md) · [查看市场索引](index.json)
 
 ## 第一次安装
 
@@ -21,11 +21,11 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 也可以打开[文字统计源码](plugins/text-stats.plugin.js)，点 GitHub 文件页的 **Download raw file**，将下载的 `.js` 拖到插件管理页。文件安装仅保存在当前浏览器，更新时要手动重选文件。浏览索引只读取清单，点击检查时会在沙箱里运行注册代码。只检查可信的脚本。
 
-## Haohanyh Harness增强
+## Harness增强
 
 [单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.0 · `haohanyh-harness-enhance`
 
-先将主程序升级到支持 **Harness增强** 和此版本官方摘要的版本。关闭旧客户端标签页并刷新。进入 **插件 → 发现**，检查 **Haohanyh Harness增强** 的来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
+先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
 安装后进入 **插件页面 → Harness增强**。四个标签页共用一个安装和启用开关。没有模型或绑定目录也可管理设置。关闭页面后，已启用的能力仍然有效。
 
