@@ -40,11 +40,11 @@
     {
       "id": "haohanyh-harness-enhance",
       "name": "Haohanyh Harness增强",
-      "version": "1.0.3",
+      "version": "1.0.3.1",
       "description": "按时间或项目浏览会话，搜索首末消息，查看对话目录、执行过程和文件改动。管理远程 MCP 工具、按会话选择 Skills，通过热力图和请求日志查看模型及 API 提供商用量、缓存命中率与估算成本。需配套新版宿主。",
       "source": "https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/plugins/haohanyh-harness-enhance.plugin.js",
       "author": "Haohanyh",
-      "sha256": "b0d9f2e6e9a08c5d320162b8f52f3435451fb136023064e0d4471b5e4f57b12c"
+      "sha256": "cb5379a769b205bf522171a641bc73dd86f63aca9815b9fd8b7921fa60c4892b"
     }
   ]
 }
