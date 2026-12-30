@@ -40,11 +40,11 @@
     {
       "id": "haohanyh-harness-enhance",
       "name": "Haohanyh Harness增强",
-      "version": "1.0.4.1",
-      "description": "在「设置」中自定义斜杠命令。在对话或进阶模式输入 / 调用技能，或快速打开技能管理、MCP、会话管理、用量统计和设置。支持远程 MCP 工具、会话浏览与文件改动查看、模型用量统计与成本估算。需配套新版宿主。",
+      "version": "1.0.5.3",
+      "description": "扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。 需配套新版宿主。",
       "source": "https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/plugins/haohanyh-harness-enhance.plugin.js",
       "author": "Haohanyh",
-      "sha256": "441ceb4d6bc48d7208be4f01b9c0f69f6eaaa7d23e616ca0e8454a96aa8e73cc"
+      "sha256": "d8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620"
     }
   ]
 }

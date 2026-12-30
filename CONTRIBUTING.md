@@ -2,6 +2,8 @@
 
 欢迎提交实用的单文件插件。新手可以先跟着[制作教程](docs/create.md)跑通“非空行统计”。已有插件也可以直接从第 2 步开始，把自己的脚本放进本地 Fork。
 
+普通投稿使用公开插件 API。`haohanyh-harness-enhance` 与 `permissions.enhance` 保留给宿主审核的官方发行文件。官方维护者更新前请保存上一版原始字节，按[发行核验步骤](releases/README.md)同步市场索引、主程序审查清单和升级测试。请勿将历史副本放进 `plugins/`。
+
 ## 1. Fork 和创建分支
 
 [Fork 本仓库](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/fork) 后，将 `YOUR_NAME` 换成你自己的 GitHub 用户名，将 `my-helper` 换成未被占用的 ID。建议使用 Node.js 22.12 或更高版本。

@@ -23,21 +23,27 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 ## Harness增强
 
-[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.4.1 · `haohanyh-harness-enhance`
+[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.5.3 · `haohanyh-harness-enhance` · [发行文件与校验](releases/README.md)
 
 先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
-安装后进入 **插件页面 → Harness增强**。五个标签页共用一个安装和启用开关。没有模型或绑定目录也可管理设置。关闭页面后，已启用的能力仍然有效。
+已从市场安装的用户可在「查看更新」中核对 1.0.5.3 的信息并确认更新。若要切换安装来源，请先卸载原来源并保留私有数据。安装后进入 **插件页面 → Harness增强**。七个标签页共用一个安装和启用开关。未配置模型或绑定目录也可管理设置、编辑和导出脚本。
 
 - **MCP** 添加受信任的公网 HTTPS Streamable HTTP 服务，按需填写 Bearer Token。导入 JSON 后先测试再启用。可查看工具参数、逐项停用工具。模型调用前需要确认目的地址和参数，结果会发送给模型。浏览器直连需要服务允许跨域请求，无法启动 stdio 进程。
 - **Skills** 可新建技能、点击「导入 SKILL.md」，或将单个 `SKILL.md` 或 `Skills.md` 拖入 Skills 页面。拖拽导入仅在此页生效，文件名不区分大小写。文件须为 UTF-8，大小不超过 256 KiB。松开后可预览和编辑，确认内容后点「保存」。在对话或进阶模式输入 `/`，按 Enter、Tab 或点击候选项选择技能。选择 `/skills`「管理技能」即可回到此页。每个会话单独记住选择。将光标放在加粗引用右侧按退格键即可移除。仅把本会话选择且启用的正文作为用户指令送入模型，技能文件不提供额外授权。
+- **扩展接入** 在配套主程序中下载浏览器助手 ZIP。解压后打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式，加载包含 `manifest.json` 的文件夹。刷新 Harness，在「助手设置」按需授权读取或管理。可分组、锁定、切换、应用场景和恢复状态。变更需在助手窗口确认。请使用受支持的桌面 Chromium。
+- **脚本接入** 可导入 UTF-8 的 `.js` 或 `.user.js`、编辑、对比版本和导出。九个管理器渠道提供安装入口与文件交接，外部状态由对应管理器显示。进入目标网页，点击工具栏助手并按页授权。在「自动化任务」选择目标标签页，选取元素、核验匹配、试运行或保存任务。单次脚本试用另需 Chrome 135+ 的用户脚本权限和同一导出文件。可将结果按行交给 AI 或已接入的 MCP 工具，分别确认发送和执行。详见[助手使用与权限](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/browser-extension/README.md)，本地配套主仓路径为 `browser-extension/README.md`。
 - **会话管理** 按时间或项目浏览本机 Harness 会话，搜索标题、项目、模型、首末消息或会话 ID。点标题预览当前分支，在「全部」「对话」「改动」之间切换，用右侧目录跳转、搜索步骤、导出 Markdown，或点「继续对话」回到聊天。可按模式、日期和模型筛选，重命名会话，或通过「批量管理」导出 ZIP 和删除。删除会影响本机原有会话，请先备份。
 - **用量统计** 查看估算成本、总请求数、真实消耗 Tokens 和缓存命中率。展开可查看新增输入、输出、缓存写入和缓存命中。保留工具、MCP、图片和活跃会话计数。热力图按本地日期和模型用量显示品牌色渐变，点击日期可筛选请求。请求日志可自选列，也可按模型供应商或模型对比成本、成功率、速度与首字时间。筛选后可导出 CSV 或 JSON。可关闭记录，或手动补录首次启用前可核实的单次回答。
-- **设置** 位于「用量统计」右侧。斜杠命令、调用技能和 `/skills` 默认开启。`/mcp`、`/sessions`、`/usage`、`/settings` 可分别开启。选择快捷入口会打开对应页面并保留草稿，不会发送消息或执行工具。关闭「调用技能」或总开关会暂停已选技能，重新开启即可恢复。设置自动保存在本机，支持恢复默认。
+- **设置** 位于「用量统计」右侧。斜杠命令、调用技能和 `/skills` 默认开启。`/mcp`、`/extensions`、`/scripts`、`/sessions`、`/usage`、`/settings` 可分别开启。这里也可撤销网页授权、管理记录、允许 AI 分析手动选择的页面信息和配置项目常用场景与脚本。选择快捷入口会打开对应页面并保留草稿，不会发送消息或执行工具。关闭「调用技能」或总开关会暂停已选技能，重新开启即可恢复。设置自动保存在本机，支持恢复默认。
 
 成本按宿主内置参考价折算成人民币，缺少价格或输入、输出用量的请求不计入估算。缓存、速度和首字等未上报或无法还原的明细显示「—」。升级时请同时更新宿主与插件，保留本地增强数据即可继续查看原有记录。
 
-MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断开服务，聊天框中的 `/` 恢复为普通文字，后续请求不会附加技能正文。升级、停用和默认卸载均保留本地技能和会话选择。卸载时勾选删除私有数据会清除本地增强配置、凭据、技能、会话中的技能选择和用量记录，保留聊天记录。参阅[权限与兼容性](docs/api.md#独立页面与官方增强权限)。
+MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断开服务，聊天框中的 `/` 恢复为普通文字，后续请求不会附加技能正文。离开助手页面会停止该连接上的网页任务，无法撤回已提交操作。刷新目标页可结束试用脚本的驻留逻辑。升级、停用和默认卸载均保留本地增强数据。卸载时勾选删除私有数据会清除本地增强配置、凭据、技能、会话中的技能选择、用量记录、扩展分组、场景、脚本、自动化任务、运行记录和项目绑定。聊天记录与第三方管理器中独立安装的脚本保留。参阅[权限与兼容性](docs/api.md#独立页面与官方增强权限)。
+
+### Harness Enhance in English
+
+Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.5.3 plugin](plugins/haohanyh-harness-enhance.plugin.js). This version adds Extensions and Userscripts alongside MCP, Skills, Sessions, Usage and Settings. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
 
 ## 四个示例怎么用
 

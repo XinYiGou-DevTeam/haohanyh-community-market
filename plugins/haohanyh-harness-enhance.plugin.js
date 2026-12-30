@@ -4,15 +4,15 @@ definePlugin({
   id: 'haohanyh-harness-enhance',
   name: 'Haohanyh Harness增强',
   pageTitle: 'Harness增强',
-  version: '1.0.4.1',
-  description: '在「设置」中自定义斜杠命令。在对话或进阶模式输入 / 调用技能，或快速打开技能管理、MCP、会话管理、用量统计和设置。支持远程 MCP 工具、会话浏览与文件改动查看、模型用量统计与成本估算。需配套新版宿主。',
+  version: '1.0.5.3',
+  description: '扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。 需配套新版宿主。',
   permissions: { enhance: true },
   renderPage(host) {
     const note = document.createElement('p')
     const update = () => {
       note.textContent = host.locale === 'en'
-        ? 'Update Haohanyh Harness to use MCP, Skills, sessions, usage and slash command settings.'
-        : '请升级 Haohanyh Harness 以使用 MCP、Skills、会话管理、用量统计和斜杠命令设置。'
+        ? 'Update Haohanyh Harness for extensions, userscripts, web tasks, projects, chat, usage, Skills and MCP integration.'
+        : '请升级 Haohanyh Harness。扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。'
     }
     host.onChange(update)
     update()

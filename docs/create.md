@@ -2,6 +2,8 @@
 
 下面把“文字统计”改成“非空行统计”。页面和对话工具用同一个函数，改完可以先在本机验证，再决定是否投稿。
 
+本教程使用[公开沙箱接口](api.md)。如果要展示扩展或脚本相关内容，可以让用户自行选择要导入的文件。`permissions.enhance`、浏览器助手和宿主增强页面仅供经审核的官方发行文件使用。请使用独立 ID 并只申请实际需要的公开权限。
+
 ## 1. 准备工作目录
 
 先 [Fork 市场仓库](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/fork)。安装 Git 和 Node.js 22.12 或更新版本，把命令里的 `YOUR_NAME` 换成你的 GitHub 用户名。只安装和使用插件时无需这些工具。

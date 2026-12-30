@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { describe } from './catalog.mjs'
@@ -35,4 +36,29 @@ test('rejects reserved or conflicting tool names and missing run methods', () =>
   assert.throws(() => entry(script, names), /重复/)
   assert.throws(() => entry(script.replace('demo_run', 'read_file')), /保留/)
   assert.throws(() => entry(script.replace('run(){}', 'other(){}')), /run/)
+})
+
+test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone in index', () => {
+  const releases = [
+  ['1.0.4.1', '441ceb4d6bc48d7208be4f01b9c0f69f6eaaa7d23e616ca0e8454a96aa8e73cc'],
+  ['1.0.5', 'cf5bc646df5a07eee0dc2ec36f7f01e821e9275c1f52bd4d37dee6cfa988858e'],
+  ['1.0.5.1', '72262cd99b72d321468e40a3aa5d79c588104f5f8e725a2854f097794d85eeeb'],
+  ['1.0.5.2', 'aa7e319375dd8db553cddc28e27d8a027d41ee4e1db2753ed2f7147ef36f3b16'],
+  ['1.0.5.3', 'd8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620'],
+  ]
+  const id = 'haohanyh-harness-enhance'
+  const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'))
+  const listed = index.plugins.filter(item => item.id === id)
+  assert.equal(listed.length, 1)
+  for (const [version, hash] of releases) {
+    const latest = version === releases.at(-1)[0]
+    const folder = latest ? 'plugins' : 'releases/' + version
+    const bytes = readFileSync(new URL('../' + folder + '/' + id + '.plugin.js', import.meta.url))
+    assert.equal(bytes.includes(13), false)
+    assert.equal(Buffer.from(bytes.toString('utf8')).equals(bytes), true)
+    const item = describe(bytes, id, 'Haohanyh', new Set())
+    assert.equal(item.version, version)
+    assert.equal(item.sha256, hash)
+    if (latest) assert.deepEqual(listed[0], item)
+  }
 })
