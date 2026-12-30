@@ -28,11 +28,23 @@ definePlugin({
 
 `permissions: { enhance: true }` 专供宿主审核过的官方增强发行文件，不可与其他权限组合。宿主核对来源、ID、版本、内置 SHA-256 以及当前安装授权，支持官方原始地址和字节完全一致的本地文件。修改任何字节均需重新审核和同步宿主支持。远程更新提醒不会把原授权转给新脚本。已审核、未暂停的缓存仍可使用。已验证的新版本若要求更高的最低版本，旧版会暂停。更新需重新核验来源、版本与摘要，用户确认后切换。启用前需用户确认，停用或卸载会撤销运行权限。
 
-增强页面和敏感操作由宿主实现。插件沙箱无法通过此声明获取数据库、模型密钥、任意网络转发或命令执行接口。普通插件仍使用下文的沙箱 API。MCP 使用浏览器直接连接，服务须允许当前网页来源、POST、Content-Type、Authorization、MCP-Protocol-Version 和 Mcp-Session-Id。使用会话的服务还需通过 Access-Control-Expose-Headers 暴露 Mcp-Session-Id，可允许 DELETE 用于结束会话。
+增强页面由本仓库维护，持久化、授权和敏感操作由宿主执行。插件沙箱无法通过此声明获取数据库、模型密钥、任意网络转发或命令执行接口。普通插件仍使用下文的沙箱 API。MCP 使用浏览器直接连接，服务须允许当前网页来源、POST、Content-Type、Authorization、MCP-Protocol-Version 和 Mcp-Session-Id。使用会话的服务还需通过 Access-Control-Expose-Headers 暴露 Mcp-Session-Id，可允许 DELETE 用于结束会话。
+
+### 隔离页面 API 1.0.0
+
+当前官方入口声明 `enhancePage: '1.0.7'`。市场索引保留原有字段。入口 SHA-256 和页面整包 SHA-256 由宿主独立固定，版本关系见 [发行记录](../releases/enhance.json)。[客户端契约](../haohanyh-harness-enhance/src/contract.ts) 直接复用宿主 `pageApi.ts` 与 `pageViews.ts` 的类型。宿主只为已核验页面传递一次性 MessagePort，校验窗口、空来源与随机标识。沙箱不允许同源、直接连接、外部脚本、表单提交、子框架或 Worker。页面的 `renderPage` 仅提供旧客户端提示。
+
+- 页面以 `{ready:'1.0.0'}` 握手。宿主推送 `{api,views,tab}`。`views` 包含 security、enhance、chat、workspaces、preferences、mcp、companion 的受控字段。无需查询底层数据库。`security.read` 提供 ID、插件与页面版本、API、schema、权限、能力、安装代次、所有权和助手状态。
+- 请求 `{api:'1.0.0',id:1,method:'config.patch',params:{logging:true}}` 使用从 1 递增的整数。回应 `{id,result}` 或 `{id,error}`。`cancel` 只能取消本端口尚未结束的请求。未知操作、参数、版本或非法序号均失败。每端口每秒上限 120 次，并发 8。参数限制为 1 MiB，`browser.patch` 为 8 MiB，返回或视图限制为 24 MiB。
+- `config.patch` 写入已声明的计量、筛选及页面偏好。`browser.patch` 管理扩展设置、场景、脚本与历史、项目绑定、自动化和运行日志。`skill.read/save/enable/remove` 管理技能。`usage.list` 每页至多 512 条，用时间和主键续读，`usage.backfill` 复用宿主去重逻辑。
+- `mcp.save/import/remove/connect/disconnect` 管理连接，已有令牌只显示是否存在。`mcp.call` 限已绑定工具及当前会话，宿主逐次确认。`model.review` 仅使用当前会话模型并在宿主展示发送内容。`assistant.watch/refresh/settings/options/apply/pick/check/run/trial/revoke/disconnect` 由宿主转交助手。页面不能持有或延长助手授权。
+- `session.previews/turns/open/file` 限存在的会话与可见分支，附件必须属于该会话。`session.rename/remove/export` 使用宿主确认框。项目和工作区由宿主的 ID 和名称视图表示，配置只保存稳定引用。`clipboard.copy/paste`、`page.link/downloadAssistant/updates/close` 各有固定用途，读取剪贴板和打开外链需确认。
+
+升级、离线缓存、结构兼容、降级保护与构建说明见[页面指南](../haohanyh-harness-enhance/README.zh-CN.md)。
 
 ### 浏览器助手与授权范围
 
-当前发行是 1.0.6。1.0.5 至 1.0.5.3 的扩展接入、脚本库、自动化与 AI 联动均由配套主程序实现。宿主为每个已审核插件版本设置累积能力上限，覆盖页面入口、slash、业务操作、模型工具和浏览器消息。`permissions.enhance` 不向插件注册代码暴露 `chrome.*`、已安装扩展、目标页 DOM、脚本库或模型密钥。普通插件无法用 `renderPage`、工具或 Skill 获得这些权限。参考[按版本校验的原文件](../releases/README.md)。
+当前插件及页面为 1.0.7。扩展、脚本、自动化和 AI 请求由增强页面组织，宿主和助手分别执行能力检查与用户确认。宿主为每个已审核插件版本设置累积能力上限，覆盖页面入口、slash、业务操作、模型工具和浏览器消息。`permissions.enhance` 不向插件注册代码暴露 `chrome.*`、已安装扩展、目标页 DOM、脚本库或模型密钥。普通插件无法用 `renderPage`、工具或 Skill 获得这些权限。参考[按版本校验的原文件](../releases/README.md)。
 
 助手 1.0.6 采用协议 1 和操作能力声明。宿主逐操作检查兼容。已知 1.0.5.3 助手维持扩展与自动化能力，1.0.5 至 1.0.5.2 按已证实范围仅开放扩展管理。未知协议或操作关闭对应调用。助手独立安装，管理扩展仍需助手设置授权。元素选择、自动化和脚本试用分别按页授权，与管理扩展无关。任务通过有限动作执行，助手确认窗口显示计划和需再次确认的交互。试用代码由用户在扩展窗口选取同一导出文件并确认。页面内容发送给模型、将结果交给 MCP 工具分别需要用户选择和确认。第三方用户脚本管理器自行控制其权限和安装状态。
 

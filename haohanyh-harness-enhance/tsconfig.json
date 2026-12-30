@@ -1,0 +1,21 @@
+{
+  "extends": "../../flow-mythos/tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "typeRoots": ["../../flow-mythos/node_modules/@types"],
+    "paths": {
+      "@shared/*": ["../../flow-mythos/src/*"],
+      "@page/*": ["./src/*"],
+      "react": ["../../flow-mythos/node_modules/@types/react"],
+      "react/*": ["../../flow-mythos/node_modules/@types/react/*"],
+      "react-dom/*": ["../../flow-mythos/node_modules/@types/react-dom/*"],
+      "prismjs": ["../../flow-mythos/node_modules/@types/prismjs"],
+      "clsx": ["../../flow-mythos/node_modules/clsx"],
+      "zustand": ["../../flow-mythos/node_modules/zustand"],
+      "fflate": ["../../flow-mythos/node_modules/fflate"],
+      "valibot": ["../../flow-mythos/node_modules/valibot"]
+    }
+  },
+  "include": ["src", "../../flow-mythos/src/env.d.ts"]
+}

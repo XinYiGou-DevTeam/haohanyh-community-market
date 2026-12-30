@@ -23,7 +23,11 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 ## Harness增强
 
-[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.6 · `haohanyh-harness-enhance` · SHA-256 7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66 · [发行文件与校验](releases/README.md)
+[插件入口](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.7 · `haohanyh-harness-enhance` · SHA-256 8e6701e7baa814d0084f2174614933c31397cb6c6143752def3983d0fa6d820e · [发行文件与校验](releases/README.md)
+
+[页面源码](haohanyh-harness-enhance/src/) · [构建与调试](haohanyh-harness-enhance/README.zh-CN.md) · [隔离页面 1.0.7](haohanyh-harness-enhance/dist/page-1.0.7.json) · SHA-256 `072a1840ec9ec9973098dff5bcdaf2edfdd62cdd97eb5dc4c449f5a57451dc42`
+
+市场维护页面、配置流程、命令入口、工具编排及发行记录。主程序固定审核入口与整包，提供 API 1.0.0、数据库读写和确认。1.0.6 已原样归档。更新至 1.0.7 时沿用当前来源的 IndexedDB 版本 3、增强结构 1 和助手 1.0.6 协议 1。无需卸载或清缓存。首次装载通过后可离线使用，更新失败保留安装项；降级先校验结构并明确确认。详见[恢复与下一版发行](haohanyh-harness-enhance/README.zh-CN.md)。
 
 先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
@@ -43,7 +47,7 @@ MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断�
 
 ### Harness Enhance in English
 
-Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.6 plugin](plugins/haohanyh-harness-enhance.plugin.js). The page keeps its seven sections. Each reviewed plugin version receives only its recorded capability set. See release history at releases/README.md. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
+Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.7 plugin](plugins/haohanyh-harness-enhance.plugin.js). The [isolated 1.0.7 page](haohanyh-harness-enhance/README.md) keeps all seven sections and uses host API 1.0.0. Existing 1.0.6 data stays in the original host database. Each reviewed plugin version receives only its recorded capability set. See release history at releases/README.md. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
 
 ## 四个示例怎么用
 

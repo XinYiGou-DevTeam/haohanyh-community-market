@@ -43,11 +43,15 @@ export function describe(bytes, id, author, names) {
   const plugin = fields(calls[0].arguments[0])
   assert(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && plugin.id?.value === id, '文件名必须与插件 ID 一致')
   if (id === 'haohanyh-harness-enhance') {
+    if (plugin.enhancePage || plugin.version?.value === '1.0.7') {
+      assert.equal(plugin.enhancePage?.value, plugin.version.value)
+    }
     const permissions = fields(plugin.permissions)
     assert.deepEqual(Object.keys(permissions), ['enhance'])
     assert.equal(permissions.enhance.value, true)
     assert(plugin.pageTitle && plugin.renderPage && !plugin.tools && !plugin.renderCard)
   }
+  if (plugin.enhancePage) assert.equal(id, 'haohanyh-harness-enhance')
   const version = label(plugin.version?.value, 48, 'version')
   assert(/^[0-9A-Za-z][0-9A-Za-z.+_-]*$/.test(version), '版本无效')
   // pageTitle is only used after installation. Keep old clients' strict index format.

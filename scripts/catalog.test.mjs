@@ -46,6 +46,7 @@ test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone
   ['1.0.5.2', 'aa7e319375dd8db553cddc28e27d8a027d41ee4e1db2753ed2f7147ef36f3b16'],
   ['1.0.5.3', 'd8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620'],
   ['1.0.6', '7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66'],
+  ['1.0.7', '8e6701e7baa814d0084f2174614933c31397cb6c6143752def3983d0fa6d820e'],
   ]
   const id = 'haohanyh-harness-enhance'
   const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'))
@@ -67,15 +68,27 @@ test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone
 
 test('Enhance archive verifies all releases, rejects rollback, overwrite and changed bytes', async t => {
   const {verify,higher} = await import('./enhance.mjs')
-  const {mkdtempSync,cpSync,rmSync,appendFileSync} = await import('node:fs')
+  const {mkdtempSync,cpSync,rmSync,appendFileSync,writeFileSync} = await import('node:fs')
   const {tmpdir} = await import('node:os')
   const {join} = await import('node:path')
   const latest = verify()
+  assert.equal(latest.version,'1.0.7')
+  assert.equal(latest.page.sha256,'072a1840ec9ec9973098dff5bcdaf2edfdd62cdd97eb5dc4c449f5a57451dc42')
+  assert(higher('1.0.7.1','1.0.7'))
+  assert(higher('1.0.8','1.0.7.10'))
+  assert(!higher('1.0.7.0','1.0.7'))
   const dir = mkdtempSync(join(tmpdir(),'enhance-release-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  for (const name of ['index.json','plugins','releases']) {
+  for (const name of ['index.json','plugins','releases','haohanyh-harness-enhance']) {
     cpSync(new URL('../'+name,import.meta.url),join(dir,name),{recursive:true})
   }
+  const indexPath = join(dir, 'index.json')
+  const original = readFileSync(indexPath)
+  const index = JSON.parse(original)
+  index.plugins.push(index.plugins.find(item => item.id === 'haohanyh-harness-enhance'))
+  writeFileSync(indexPath, JSON.stringify(index))
+  assert.throws(() => verify(dir), { code: 'ERR_ASSERTION', actual: 2, expected: 1 })
+  writeFileSync(indexPath, original)
   assert(higher('1.0.6.10','1.0.6.9'))
   assert.throws(()=>verify(dir,'1.0.5.3'))
   assert.throws(()=>verify(dir,latest.version))
@@ -83,4 +96,31 @@ test('Enhance archive verifies all releases, rejects rollback, overwrite and cha
   assert.throws(()=>verify(dir,'2.0.0'),{code:'EEXIST'})
   appendFileSync(join(dir,'releases/1.0.5.3/haohanyh-harness-enhance.plugin.js'),' ')
   assert.throws(()=>verify(dir))
+})
+
+test('page manifest rejects extra, missing, changed, remote, duplicate and traversing files',async()=>{
+ const {inspect}=await import('../haohanyh-harness-enhance/verify.mjs')
+ const header=JSON.parse(readFileSync(new URL('../haohanyh-harness-enhance/release.json',import.meta.url)))
+ const {createHash}=await import('node:crypto')
+ const files=['page.js','page.css'].map(path=>({path,content:'中',size:3,sha256:createHash('sha256').update('中').digest('hex')}))
+ const encode=value=>Buffer.from(JSON.stringify({...header,size:6,count:2,files,...value}))
+ inspect(encode(),header)
+ for(const change of [{count:3},{size:7},{entry:'missing'},{apiMin:'2.0.0'},{schema:2},{protocol:2},{page:'1.0.7.1'},{files:files.slice(1)},{files:[...files,files[0]]},...[{path:'../page.js'},{path:'https://example.org'},{path:'page.css'},{content:'改'},{size:1}].map(patch=>({files:[{...files[0],...patch},files[1]]}))]){
+  assert.throws(()=>inspect(encode(change),header))
+ }
+})
+
+test('joint build reproduces the exact page bytes twice when host dependencies are installed',async t=>{
+ const {existsSync}=await import('node:fs')
+ const {fileURLToPath}=await import('node:url')
+ const {execFileSync}=await import('node:child_process')
+ const root=fileURLToPath(new URL('../',import.meta.url))
+ if(!existsSync(new URL('../../flow-mythos/node_modules/react',import.meta.url))){
+  t.skip('Standalone catalog checkout. Run npm run page:check in the joint release checkout.')
+  return
+ }
+ const {verify}=await import('./enhance.mjs')
+ const {verifyHost}=await import('../haohanyh-harness-enhance/verify.mjs')
+ verifyHost(root,verify())
+ for(let i=0;i<2;i++)execFileSync(process.execPath,['haohanyh-harness-enhance/build.mjs','--check'],{cwd:root})
 })

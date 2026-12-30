@@ -1,18 +1,18 @@
-// The host verifies this release before mounting its native, permission-controlled page.
-// The sandbox never receives credentials, skill bodies, sessions or request logs.
+// Harness verifies both the descriptor and its isolated page before activation.
 definePlugin({
   id: 'haohanyh-harness-enhance',
   name: 'Haohanyh Harness增强',
   pageTitle: 'Harness增强',
-  version: '1.0.6',
-  description: '按版本启用增强功能，检查主程序与浏览器助手兼容性，保护本地设置和历史数据。请先更新主程序。',
+  version: '1.0.7',
+  enhancePage: '1.0.7',
+  description: '七个增强页面在隔离环境中运行，通过宿主 API 安全访问本地数据和浏览器助手。请先更新主程序。',
   permissions: { enhance: true },
   renderPage(host) {
     const note = document.createElement('p')
     const update = () => {
       note.textContent = host.locale === 'en'
-        ? 'Update Haohanyh Harness first for versioned features, companion compatibility checks and local data protection.'
-        : '请先升级 Haohanyh Harness，以启用版本管理、浏览器助手兼容性检查和本地数据保护。'
+        ? 'Update Haohanyh Harness first for the isolated page and its host API.'
+        : '请先升级 Haohanyh Harness，以启用独立增强页面和宿主 API。'
     }
     host.onChange(update)
     update()

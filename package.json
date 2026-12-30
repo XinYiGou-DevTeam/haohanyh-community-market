@@ -11,9 +11,13 @@
   "scripts": {
     "new": "node scripts/new.mjs",
     "index": "node scripts/catalog.mjs --write",
-    "test": "node scripts/catalog.mjs && node --test scripts/*.test.mjs"
+    "test": "node scripts/catalog.mjs && node --test scripts/*.test.mjs",
+    "page:build": "node haohanyh-harness-enhance/build.mjs",
+    "page:check": "node haohanyh-harness-enhance/build.mjs --check",
+    "page:type": "node ../flow-mythos/node_modules/typescript/bin/tsc -p haohanyh-harness-enhance"
   },
   "devDependencies": {
-    "acorn": "8.19.2"
+    "acorn": "8.19.2",
+    "esbuild": "0.28.2"
   }
 }

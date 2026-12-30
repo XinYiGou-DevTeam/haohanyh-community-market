@@ -180,10 +180,10 @@
     },
     {
       "version": "1.0.6",
-      "commit": null,
+      "commit": "1df1831",
       "recordedAt": null,
       "publishedAt": null,
-      "file": "plugins/haohanyh-harness-enhance.plugin.js",
+      "file": "releases/1.0.6/haohanyh-harness-enhance.plugin.js",
       "sha256": "7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66",
       "adds": [
         "versioning"
@@ -192,6 +192,47 @@
       "schema": 1,
       "migration": "none",
       "companion": "extensions+automation"
+    },
+    {
+      "version": "1.0.7",
+      "commit": null,
+      "recordedAt": null,
+      "publishedAt": null,
+      "file": "plugins/haohanyh-harness-enhance.plugin.js",
+      "sha256": "8e6701e7baa814d0084f2174614933c31397cb6c6143752def3983d0fa6d820e",
+      "adds": [
+        "isolatedPage"
+      ],
+      "changes": "隔离页面、版本化宿主 API 和离线完整性检查",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions+automation",
+      "page": {
+        "id": "haohanyh-harness-enhance",
+        "release": "1.0.7",
+        "page": "1.0.7",
+        "apiMin": "1.0.0",
+        "apiMax": "2.0.0",
+        "schema": 1,
+        "protocol": 1,
+        "entry": "page.js",
+        "count": 2,
+        "size": 6153977,
+        "files": [
+          {
+            "path": "page.js",
+            "sha256": "1a92a013814cf2bfcbae7e5e069c13eec1443df6e3b4eee76ebd8a8ad4b322d0",
+            "size": 4622348
+          },
+          {
+            "path": "page.css",
+            "sha256": "839fd75c8e5b51deaf40a0e878adc161a6966bb4741f5dceba4e96220f3aaddc",
+            "size": 1531629
+          }
+        ],
+        "sha256": "072a1840ec9ec9973098dff5bcdaf2edfdd62cdd97eb5dc4c449f5a57451dc42",
+        "file": "haohanyh-harness-enhance/dist/page-1.0.7.json"
+      }
     }
   ]
 }
