@@ -23,11 +23,11 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 
 ## Harness增强
 
-[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.5.3 · `haohanyh-harness-enhance` · [发行文件与校验](releases/README.md)
+[单文件插件](plugins/haohanyh-harness-enhance.plugin.js) · 1.0.6 · `haohanyh-harness-enhance` · SHA-256 7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66 · [发行文件与校验](releases/README.md)
 
 先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
-已从市场安装的用户可在「查看更新」中核对 1.0.5.3 的信息并确认更新。若要切换安装来源，请先卸载原来源并保留私有数据。安装后进入 **插件页面 → Harness增强**。七个标签页共用一个安装和启用开关。未配置模型或绑定目录也可管理设置、编辑和导出脚本。
+已从市场安装的用户可在插件管理器检查更新，并在核对新版摘要后明确确认。插件 ID 始终只有一个安装项。官方市场与字节获批的本地文件可走来源切换确认并保留私有数据。新版能力由宿主按安装版本限制。安装后进入 **插件页面 → Harness增强**。七个标签页共用一个安装和启用开关。未配置模型或绑定目录也可管理设置、编辑和导出脚本。
 
 - **MCP** 添加受信任的公网 HTTPS Streamable HTTP 服务，按需填写 Bearer Token。导入 JSON 后先测试再启用。可查看工具参数、逐项停用工具。模型调用前需要确认目的地址和参数，结果会发送给模型。浏览器直连需要服务允许跨域请求，无法启动 stdio 进程。
 - **Skills** 可新建技能、点击「导入 SKILL.md」，或将单个 `SKILL.md` 或 `Skills.md` 拖入 Skills 页面。拖拽导入仅在此页生效，文件名不区分大小写。文件须为 UTF-8，大小不超过 256 KiB。松开后可预览和编辑，确认内容后点「保存」。在对话或进阶模式输入 `/`，按 Enter、Tab 或点击候选项选择技能。选择 `/skills`「管理技能」即可回到此页。每个会话单独记住选择。将光标放在加粗引用右侧按退格键即可移除。仅把本会话选择且启用的正文作为用户指令送入模型，技能文件不提供额外授权。
@@ -43,7 +43,7 @@ MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断�
 
 ### Harness Enhance in English
 
-Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.5.3 plugin](plugins/haohanyh-harness-enhance.plugin.js). This version adds Extensions and Userscripts alongside MCP, Skills, Sessions, Usage and Settings. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
+Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.6 plugin](plugins/haohanyh-harness-enhance.plugin.js). The page keeps its seven sections. Each reviewed plugin version receives only its recorded capability set. See release history at releases/README.md. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
 
 ## 四个示例怎么用
 

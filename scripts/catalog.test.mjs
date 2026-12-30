@@ -45,6 +45,7 @@ test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone
   ['1.0.5.1', '72262cd99b72d321468e40a3aa5d79c588104f5f8e725a2854f097794d85eeeb'],
   ['1.0.5.2', 'aa7e319375dd8db553cddc28e27d8a027d41ee4e1db2753ed2f7147ef36f3b16'],
   ['1.0.5.3', 'd8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620'],
+  ['1.0.6', '7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66'],
   ]
   const id = 'haohanyh-harness-enhance'
   const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'))
@@ -61,4 +62,25 @@ test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone
     assert.equal(item.sha256, hash)
     if (latest) assert.deepEqual(listed[0], item)
   }
+})
+
+
+test('Enhance archive verifies all releases, rejects rollback, overwrite and changed bytes', async t => {
+  const {verify,higher} = await import('./enhance.mjs')
+  const {mkdtempSync,cpSync,rmSync,appendFileSync} = await import('node:fs')
+  const {tmpdir} = await import('node:os')
+  const {join} = await import('node:path')
+  const latest = verify()
+  const dir = mkdtempSync(join(tmpdir(),'enhance-release-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  for (const name of ['index.json','plugins','releases']) {
+    cpSync(new URL('../'+name,import.meta.url),join(dir,name),{recursive:true})
+  }
+  assert(higher('1.0.6.10','1.0.6.9'))
+  assert.throws(()=>verify(dir,'1.0.5.3'))
+  assert.throws(()=>verify(dir,latest.version))
+  verify(dir,'2.0.0')
+  assert.throws(()=>verify(dir,'2.0.0'),{code:'EEXIST'})
+  appendFileSync(join(dir,'releases/1.0.5.3/haohanyh-harness-enhance.plugin.js'),' ')
+  assert.throws(()=>verify(dir))
 })

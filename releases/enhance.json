@@ -1,0 +1,197 @@
+{
+  "id": "haohanyh-harness-enhance",
+  "host": "Requires a host with an exact embedded ID, source, version and SHA-256 approval.",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "commit": "1ff9c4b",
+      "recordedAt": "2026-12-29T10:39:26+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.0/haohanyh-harness-enhance.plugin.js",
+      "sha256": "a399cd4d4ca66970fb6a5934a4fb12225ec553061001ed2f0c15c445e5c103df",
+      "adds": [
+        "base"
+      ],
+      "changes": "MCP、会话级技能选择、会话管理和基础用量",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.1",
+      "commit": "2592c26",
+      "recordedAt": "2026-12-29T14:09:02+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.1/haohanyh-harness-enhance.plugin.js",
+      "sha256": "7b0f9fc4e748b9e2b8d8f0fbabedc05247ddff4683fe229bedcbeaff5ced5eea",
+      "adds": [
+        "analytics"
+      ],
+      "changes": "用量热图、缓存统计、费用估算与详细请求",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.2",
+      "commit": "dc16844",
+      "recordedAt": "2026-12-29T15:37:00+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.2/haohanyh-harness-enhance.plugin.js",
+      "sha256": "ed162d626015bc6238c7db20f6a7cdb24af95da1d506ed8067fdcbe4bafbb52c",
+      "adds": [
+        "provider"
+      ],
+      "changes": "API 供应商名称",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.2.1",
+      "commit": "4ab26b1",
+      "recordedAt": "2026-12-29T16:04:49+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.2.1/haohanyh-harness-enhance.plugin.js",
+      "sha256": "aa3d4d714f4a9f25dcd4ec36e03e2c9480d565d07779e230052533cda9f72ae3",
+      "adds": [],
+      "changes": "用量页排版",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.3",
+      "commit": "f741ecd",
+      "recordedAt": "2026-12-29T16:42:08+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.3/haohanyh-harness-enhance.plugin.js",
+      "sha256": "b0d9f2e6e9a08c5d320162b8f52f3435451fb136023064e0d4471b5e4f57b12c",
+      "adds": [
+        "review"
+      ],
+      "changes": "会话搜索、时间与项目分组、阅读与回顾",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.3.1",
+      "commit": "f4ff1a0",
+      "recordedAt": "2026-12-29T16:52:43+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.3.1/haohanyh-harness-enhance.plugin.js",
+      "sha256": "cb5379a769b205bf522171a641bc73dd86f63aca9815b9fd8b7921fa60c4892b",
+      "adds": [],
+      "changes": "标签页排版",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.4",
+      "commit": "68ac19f",
+      "recordedAt": "2026-12-30T21:01:37+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.4/haohanyh-harness-enhance.plugin.js",
+      "sha256": "3cd9722d47e7408e8eae7d3660f31ff5bc141bdb35556c7c024d5cad46aba35f",
+      "adds": [
+        "slash"
+      ],
+      "changes": "技能斜杠补全",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.4.1",
+      "commit": "b98acb5",
+      "recordedAt": "2026-12-31T00:32:39+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.4.1/haohanyh-harness-enhance.plugin.js",
+      "sha256": "441ceb4d6bc48d7208be4f01b9c0f69f6eaaa7d23e616ca0e8454a96aa8e73cc",
+      "adds": [
+        "settings"
+      ],
+      "changes": "斜杠设置和页面快捷命令",
+      "schema": 1,
+      "migration": "none",
+      "companion": null
+    },
+    {
+      "version": "1.0.5",
+      "commit": "69144d0",
+      "recordedAt": "2026-12-31T03:50:19+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.5/haohanyh-harness-enhance.plugin.js",
+      "sha256": "cf5bc646df5a07eee0dc2ec36f7f01e821e9275c1f52bd4d37dee6cfa988858e",
+      "adds": [
+        "extensions"
+      ],
+      "changes": "浏览器助手、扩展与场景分析",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions"
+    },
+    {
+      "version": "1.0.5.1",
+      "commit": "69144d0",
+      "recordedAt": "2026-12-31T03:50:19+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.5.1/haohanyh-harness-enhance.plugin.js",
+      "sha256": "72262cd99b72d321468e40a3aa5d79c588104f5f8e725a2854f097794d85eeeb",
+      "adds": [
+        "scripts"
+      ],
+      "changes": "脚本库、管理器和 AI 工作台",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions"
+    },
+    {
+      "version": "1.0.5.2",
+      "commit": "69144d0",
+      "recordedAt": "2026-12-31T03:50:19+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.5.2/haohanyh-harness-enhance.plugin.js",
+      "sha256": "aa7e319375dd8db553cddc28e27d8a027d41ee4e1db2753ed2f7147ef36f3b16",
+      "adds": [
+        "automation"
+      ],
+      "changes": "元素选取、自动化和单次试用",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions+automation"
+    },
+    {
+      "version": "1.0.5.3",
+      "commit": "69144d0",
+      "recordedAt": "2026-12-31T03:50:19+08:00",
+      "publishedAt": null,
+      "file": "releases/1.0.5.3/haohanyh-harness-enhance.plugin.js",
+      "sha256": "d8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620",
+      "adds": [
+        "integration"
+      ],
+      "changes": "会话、项目、技能、MCP 和用量联动",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions+automation"
+    },
+    {
+      "version": "1.0.6",
+      "commit": null,
+      "recordedAt": null,
+      "publishedAt": null,
+      "file": "plugins/haohanyh-harness-enhance.plugin.js",
+      "sha256": "7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66",
+      "adds": [
+        "versioning"
+      ],
+      "changes": "版本边界、兼容检查和升级保护",
+      "schema": 1,
+      "migration": "none",
+      "companion": "extensions+automation"
+    }
+  ]
+}

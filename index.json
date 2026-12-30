@@ -40,11 +40,11 @@
     {
       "id": "haohanyh-harness-enhance",
       "name": "Haohanyh Harness增强",
-      "version": "1.0.5.3",
-      "description": "扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。 需配套新版宿主。",
+      "version": "1.0.6",
+      "description": "按版本启用增强功能，检查主程序与浏览器助手兼容性，保护本地设置和历史数据。请先更新主程序。",
       "source": "https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/plugins/haohanyh-harness-enhance.plugin.js",
       "author": "Haohanyh",
-      "sha256": "d8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620"
+      "sha256": "7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66"
     }
   ]
 }

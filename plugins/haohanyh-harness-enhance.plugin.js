@@ -4,15 +4,15 @@ definePlugin({
   id: 'haohanyh-harness-enhance',
   name: 'Haohanyh Harness增强',
   pageTitle: 'Harness增强',
-  version: '1.0.5.3',
-  description: '扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。 需配套新版宿主。',
+  version: '1.0.6',
+  description: '按版本启用增强功能，检查主程序与浏览器助手兼容性，保护本地设置和历史数据。请先更新主程序。',
   permissions: { enhance: true },
   renderPage(host) {
     const note = document.createElement('p')
     const update = () => {
       note.textContent = host.locale === 'en'
-        ? 'Update Haohanyh Harness for extensions, userscripts, web tasks, projects, chat, usage, Skills and MCP integration.'
-        : '请升级 Haohanyh Harness。扩展场景、脚本工作台、网页自动化，联动 Skills、MCP、会话、用量和项目。'
+        ? 'Update Haohanyh Harness first for versioned features, companion compatibility checks and local data protection.'
+        : '请先升级 Haohanyh Harness，以启用版本管理、浏览器助手兼容性检查和本地数据保护。'
     }
     host.onChange(update)
     update()
