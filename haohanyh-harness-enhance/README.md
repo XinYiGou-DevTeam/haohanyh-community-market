@@ -8,6 +8,8 @@ The market owns the seven tabs, editing workflows and tool orchestration in `src
 
 Use sibling checkouts named `flow-mythos` and `haohanyh-community-market` with Node 22.12 or newer. Run `pnpm install --frozen-lockfile` in the host, then `npm ci` in the market. From the market root, run `npm run page:type`, `npm run page:build` for an unpublished page, then `npm run page:check`. The last command compares a fresh in-memory build byte for byte. Review changes to `shared.json` before allowing new dependencies. Run `npm run index`, `node scripts/enhance.mjs` and `npm test`. Use `Get-FileHash -Algorithm SHA256 -LiteralPath <file>` on each original file.
 
+For 1.0.7.1, keep host commit `a1db72383dd32bcc9eb81a04d77b0bcf139e26f6` available locally. The build reads the shared plugin manager stylesheet and both translation files from that revision with `git show` to reproduce the reviewed bytes. Later versions use the working tree.
+
 In Harness run `pnpm browser:pack`, `pnpm enhance:check`, `pnpm type`, `pnpm lint`, `pnpm test` and `pnpm build`. Run `pnpm start` on [8091](http://127.0.0.1:8091/). Use fresh Chromium contexts and synthetic data. Inspect the opaque iframe and the host approval dialogs independently. Run `python -X utf8 tests/enhance_versions_browser.py` and the full production browser suite. The local fixture at `/static/market/plugins/haohanyh-harness-enhance.plugin.js` has no special installation authority.
 
 ## Contract and upgrade

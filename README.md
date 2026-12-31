@@ -6,12 +6,10 @@ Haohanyh Harness 官方制作的开放插件市场，为每位使用用户提供
 
 ## 第一次安装
 
-从 **文字统计** 开始。它有独立页面，无需选择目录、配置模型或授予额外权限。
-
-1. 打开 [Haohanyh Harness](https://github.com/XinYiGou-DevTeam/haohanyh-harness)。如果已用 `pnpm start` 启动本机版，可直接进入[插件管理页](http://127.0.0.1:8091/#plugins)。
-2. 进入 **插件 → 发现 → haohanyh-community-market**。如果只看到“内置示例”或用的是其他版本，在 **管理来源** 粘贴下方索引地址，点击 **加载索引**。
-3. 找到 **文字统计**，点击 **检查插件**。对照 [index.json](index.json) 中的版本、来源和 SHA-256，确认工具为 `text_stats`，权限为“无额外权限”，再点 **确认安装**。
-4. 在侧栏 **插件页面 → 文字统计** 打开示例。默认两行文字应该显示 **9 个字符 · 2 行**。输入 `A B`，现在应该是 3 个字符。打开 **插件设置 → 忽略空白字符**，结果立即变成 2 个字符。
+1. 更新并打开 [Haohanyh Harness](https://github.com/XinYiGou-DevTeam/haohanyh-harness)。已用 `pnpm start` 启动本机版时，可直接进入[插件管理页](http://127.0.0.1:8091/#plugins)。
+2. 进入 **插件 → 发现 → haohanyh-community-market**，找到 **Haohanyh Harness增强 1.0.7.1**，点击 **检查插件**。若使用自定义来源，可在 **管理来源** 中加载下方官方索引。
+3. 对照 [index.json](index.json) 核对来源、版本和 SHA-256，确认接受宿主增强权限后点击 **确认安装**。
+4. 从侧栏打开 **Harness增强**，即可使用下方介绍的七个标签页。
 
 ### 市场索引地址
 
@@ -19,7 +17,7 @@ Haohanyh Harness 官方制作的开放插件市场，为每位使用用户提供
 https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/main/index.json
 ```
 
-也可以打开[文字统计源码](plugins/text-stats.plugin.js)，点 GitHub 文件页的 **Download raw file**，将下载的 `.js` 拖到插件管理页。文件安装仅保存在当前浏览器，更新时要手动重选文件。浏览索引只读取清单，点击检查时会在沙箱里运行注册代码。只检查可信的脚本。
+浏览索引只读取清单，点击检查时会在沙箱里运行注册代码。只检查可信的脚本。离线安装可通过 **添加插件** 导入[增强插件原文件](plugins/haohanyh-harness-enhance.plugin.js)，保留 UTF-8、LF 和全部原始字节。
 
 ## Harness增强
 
@@ -28,8 +26,6 @@ https://raw.githubusercontent.com/XinYiGou-DevTeam/haohanyh-community-market/mai
 [页面源码](haohanyh-harness-enhance/src/) · [构建与调试](haohanyh-harness-enhance/README.zh-CN.md) · [隔离页面 1.0.7.1](haohanyh-harness-enhance/dist/page-1.0.7.1.json) · SHA-256 `70bda17f3d1f6a7db845ab1a77b6418eac659e083431eeda92afb5fe5af27c7c`
 
 市场维护页面、配置流程、命令入口、工具编排及发行记录。主程序固定审核入口与整包，提供 API 1.0.0、数据库读写和确认。1.0.7 入口与页面已原样保留。1.0.7.1 修复夜间模式打开时短暂显示白底的问题。升级时沿用当前来源的 IndexedDB 版本 3、增强结构 1 和助手 1.0.6 协议 1。无需卸载或清缓存。首次装载通过后可离线使用，更新失败保留安装项；降级先校验结构并明确确认。详见[恢复与下一版发行](haohanyh-harness-enhance/README.zh-CN.md)。
-
-先[升级主程序](https://github.com/XinYiGou-DevTeam/haohanyh-harness/blob/main/RUNTIME_CONTEXT.md#harness增强)，关闭旧客户端标签页并重新打开。进入 **插件 → 发现**，搜索 **Haohanyh Harness增强**，核对来源、版本、摘要与宿主增强权限后确认安装。也可在 **添加插件** 选择本仓库的原始脚本。文件需保留 UTF-8、LF 和全部原始字节。
 
 已从市场安装的用户可在插件管理器检查更新，并在核对新版摘要后明确确认。插件 ID 始终只有一个安装项。官方市场与字节获批的本地文件可走来源切换确认并保留私有数据。新版能力由宿主按安装版本限制。安装后进入 **插件页面 → Harness增强**。七个标签页共用一个安装和启用开关。未配置模型或绑定目录也可管理设置、编辑和导出脚本。
 
@@ -49,25 +45,16 @@ MCP 凭据保存在此浏览器，导出配置不含令牌。停用插件会断�
 
 Update the host first, then install or update Harness Enhance from the market. For offline installation, import the original [1.0.7.1 plugin](plugins/haohanyh-harness-enhance.plugin.js). The [isolated 1.0.7.1 page](haohanyh-harness-enhance/README.md) keeps all seven sections and uses host API 1.0.0. The first frame follows the active light or dark theme. Existing 1.0.7 data stays in the original host database. Each reviewed plugin version receives only its recorded capability set. See release history at releases/README.md. Load the unpacked browser assistant from the host for Chromium management and per-page automation. Local scripts can be edited and exported offline. Review AI input and proposed changes before applying them. Tool calls require separate MCP approval. See [release history](releases/README.md) for the reviewed files.
 
-## 四个示例怎么用
-
-| 示例源码 | 试用方法 | 所需权限和注意事项 |
-| --- | --- | --- |
-| [文字统计](plugins/text-stats.plugin.js) | 直接使用页面，也可以让支持工具的模型“调用 `text_stats` 统计「你好」的字符数和行数”。 | 无额外权限。页面文本留在当前页面。发到对话中的内容会经过模型服务。 |
-| [文件分析图表](plugins/file-insights.plugin.js) | 给会话选择一个测试文件夹，在插件页面点 **统计工作区**，或让模型调用 `file_insights` 看图表。 | 只读工作区。展示最多五种常见文件类型，星号表示统计不完整。 |
-| [代码行数统计](plugins/line-counter.plugin.js) | 选定目录，再让模型“调用 `count_lines`，统计当前目录的文本行数”。 | 只读工作区。只有工具，没有页面。二进制文件和受保护路径会跳过。 |
-| [插件实验室](plugins/plugin-demo.plugin.js) | 用 `demo_add` 计算 23 + 19。页面可逐项试用文件、存储、网络、模型和草稿接口。 | 申请读写目录、访问 `https://example.com`、调用模型和填写草稿。写入会覆盖 `plugin-demo.txt`，请用空的测试目录。网络请求可能被跨域策略拒绝，模型可能收费。 |
-
 ## 更新、停用和排错
 
 - 在 **已安装** 中切换开关。展开 **配置** 或 **详情**，可检查更新、核对新权限、卸载。卸载会移除代码和授权，保留配置，私有数据可选删除。
 - **索引打不开** 时先检查能否访问 `raw.githubusercontent.com`，确认复制了原始 JSON 地址。也可下载仓库 ZIP，解压后从 `plugins/` 选择单个脚本安装。
 - **摘要不匹配** 时停止安装。GitHub 缓存可能暂时不同步，稍后刷新并与仓库最新提交核对。请勿跳过校验。
-- **插件冲突** 时，同一 ID 只能有一个来源。切换本地文件和远程版之前，先确认数据已保存并卸载旧来源。两个插件使用同一工具名时，停用其中一个。
+- **插件冲突** 时，同一 ID 只能有一个来源。增强插件可在核对来源后确认切换。其他插件切换来源前，先保存数据并卸载旧来源。两个插件使用同一工具名时，停用其中一个。
 - **模型没有调用工具** 时，确认插件已启用，当前文字模型支持工具调用，所需目录已授权。纯页面插件从侧栏打开即可。
 
-## 从示例到投稿
+## 制作与投稿
 
-开发者可用 [制作教程](docs/create.md) 把文字统计改成自己的插件，运行 `npm run index` 生成索引，再按 [投稿指南](CONTRIBUTING.md) 提交 Pull Request。遇到问题可[提交 Issue](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/issues/new)，请删去凭据、私人文本和本机目录信息。
+开发者可用 [制作教程](docs/create.md) 从单页模板创建自己的插件，运行 `npm run index` 生成索引，再按 [投稿指南](CONTRIBUTING.md) 提交 Pull Request。遇到问题可[提交 Issue](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/issues/new)，请删去凭据、私人文本和本机目录信息。
 
-本仓库采用 [MIT 许可证](LICENSE)。其中三个进阶示例来自 [Haohanyh Harness](https://github.com/XinYiGou-DevTeam/haohanyh-harness/tree/main/examples/plugins)。
+本仓库采用 [MIT 许可证](LICENSE)。

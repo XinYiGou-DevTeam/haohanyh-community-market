@@ -1,12 +1,16 @@
 import { build } from 'esbuild'
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { resolve, join } from 'node:path'
+import { resolve, join, relative, sep } from 'node:path'
 import assert from 'node:assert/strict'
 const root = import.meta.dirname
 const host = resolve(root, '../../flow-mythos')
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const header = JSON.parse(readFileSync(join(root, 'release.json')))
+// These shared UI files changed after release. Reproduce the reviewed page without
+// restoring the retired marketplace UI to current Harness builds.
+const releaseHost = 'a1db72383dd32bcc9eb81a04d77b0bcf139e26f6'
 const ledger = JSON.parse(readFileSync(join(root, '../releases/enhance.json')))
 const release = ledger.releases.find((row) => row.version === header.page)
 const frozen =
@@ -47,6 +51,21 @@ const result = await build({
     {
       name: 'isolated',
       setup(b) {
+        if (header.page === '1.0.7.1') {
+          b.onLoad({ filter: /(?:PluginManager\.module\.css|(?:zh|en)\.ts)$/ }, ({ path }) => {
+            const file = relative(host, path).split(sep).join('/')
+            const sharedUI = [
+              'src/components/plugins/PluginManager.module.css',
+              'src/i18n/zh.ts',
+              'src/i18n/en.ts',
+            ]
+            if (!sharedUI.includes(file)) return
+            return {
+              contents: execFileSync('git', ['show', releaseHost + ':' + file], { cwd: host }),
+              loader: file.endsWith('.css') ? 'local-css' : 'ts',
+            }
+          })
+        }
         b.onResolve(
           { filter: /\/(i18n\/index|app\/theme|utils\/clipboard|base\/toastState|host)\.js$/ },
           () => ({ path: join(root, 'src/host.ts') })

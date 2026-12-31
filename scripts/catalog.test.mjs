@@ -1,10 +1,30 @@
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describe } from './catalog.mjs'
+import { build, describe } from './catalog.mjs'
 
 const source = "throw Error('不可执行'); definePlugin({id:'demo',name:'Demo',version:'1',description:'sample',renderPage(){}})"
 const entry = (script, names = new Set()) => describe(Buffer.from(script), 'demo', 'author', names)
+
+test('new plugin scaffolding works with an empty plugins folder and preserves existing files', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'market-new-'))
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  mkdirSync(join(cwd, 'plugins'))
+  writeFileSync(join(cwd, 'authors.json'), '{}')
+  const script = fileURLToPath(new URL('./new.mjs', import.meta.url))
+  const create = () => execFileSync(process.execPath, [script, 'my-page', 'Author'], { cwd, stdio: 'pipe' })
+  create()
+  const catalog = build(cwd)
+  const [item] = JSON.parse(catalog).plugins
+  assert.equal(item.id, 'my-page')
+  assert.equal(item.author, 'Author')
+  assert.throws(create)
+  assert.equal(build(cwd), catalog)
+})
 
 test('reads a page without executing its top-level code and hashes exact bytes', () => {
   const item = entry(source)

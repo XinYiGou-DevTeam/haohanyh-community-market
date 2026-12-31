@@ -27,6 +27,8 @@ node scripts/enhance.mjs
 npm test
 ```
 
+复现 1.0.7.1 时，构建脚本通过 `git show` 读取主仓提交 `a1db72383dd32bcc9eb81a04d77b0bcf139e26f6` 中的插件管理样式和双语词条。主仓需包含该提交。后续版本默认使用工作区文件。
+
 构建只封装已审核清单中的共享展示逻辑，字体和图标内联。新增依赖先核实不会引入宿主状态、数据库、密钥、任意工具或远程执行。`page:check` 在内存中重建并逐字节比对。市场单仓可做索引和归档检查，联合审核和页面编译需要同级主仓。检查两份原始文件可用 `Get-FileHash -Algorithm SHA256 -LiteralPath <文件>`。
 
 在主仓运行 `pnpm browser:pack`、`pnpm enhance:check`、`pnpm type`、`pnpm lint`、`pnpm test` 和 `pnpm build`。再用 `pnpm start` 启动 [8091 生产服务](http://127.0.0.1:8091/)。用隔离 Chromium、临时合成数据和本地文件安装调试，查看 `iframe[data-enhance-page]` 和宿主审批框。`/static/market/plugins/haohanyh-harness-enhance.plugin.js` 仅供本机字节对照。通过 `python -X utf8 tests/enhance_versions_browser.py` 等脚本复验，不使用日常配置或真实密钥。

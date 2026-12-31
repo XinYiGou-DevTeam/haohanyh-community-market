@@ -8,10 +8,16 @@ if (!/^[a-z][a-z0-9-]{0,63}$/.test(id ?? '') || !author?.trim() || author.length
 const authors = JSON.parse(readFileSync('authors.json', 'utf8'))
 if (Object.hasOwn(authors, id)) throw Error('此 ID 已存在，请换一个 ID')
 const file = resolve('plugins', id + '.plugin.js')
-const template = readFileSync('plugins/text-stats.plugin.js', 'utf8')
-  .replace("id: 'text-stats'", "id: '" + id + "'")
-  .replace("name: 'text_stats'", "name: '" + id.replaceAll('-', '_') + "'")
-  .replace("name: '文字统计'", "name: '" + id + "'")
+const template = `definePlugin({
+  id: '${id}',
+  name: '${id}',
+  version: '1.0.0',
+  description: '请填写插件功能说明。',
+  renderPage() {
+    document.body.textContent = '${id}'
+  },
+})
+`
 writeFileSync(file, template, { flag: 'wx' })
 authors[id] = author.trim()
 writeFileSync('authors.json', JSON.stringify(authors, null, 2) + '\n')
