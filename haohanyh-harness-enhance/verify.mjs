@@ -26,10 +26,9 @@ export function inspect(raw, header) {
   assert.equal(size, entries[0].size + entries[1].size)
   return { ...header, files: entries, size, count, sha256: sha(raw) }
 }
-export function verifyPage(dir, row) {
+export function verifyPage(dir, row, current = true) {
   const page = row.page
-  const header = JSON.parse(text(dir, id, 'release.json'))
-  assert.deepEqual(header, {
+  const header = {
     id,
     release: row.version,
     page: row.version,
@@ -38,11 +37,13 @@ export function verifyPage(dir, row) {
     schema: row.schema,
     protocol: 1,
     entry: 'page.js',
-  })
+  }
   const name = 'page-' + header.page + '.json'
   const file = id + '/dist/' + name
   const info = inspect(readFileSync(join(dir, file)), header)
   assert.deepEqual(page, { ...info, file })
+  if (!current) return
+  assert.deepEqual(JSON.parse(text(dir, id, 'release.json')), header)
   assert.equal(text(dir, id, 'dist', 'SHA256SUMS'), info.sha256 + '  ' + name + '\n')
   assert.equal(
     text(dir, id, 'src', 'contract.ts').match(/const api\s*=\s*['"]([^'"]+)/)?.[1],
@@ -65,6 +66,7 @@ export function verifyHost(dir, row) {
       compareVersions(api, row.page.apiMax) === -1
   )
   const history = JSON.parse(text(dir, 'releases/enhance.json')).releases
+  assert(versions.includes(history.at(-2).page.sha256))
   const pins = Array.from(
     versions.matchAll(/version:\s*'([^']+)',\s*sha256:\s*'([0-9a-f]{64})'/g),
     (m) => m.slice(1)

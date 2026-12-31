@@ -1,5 +1,12 @@
 # Harness Enhance
 
+## 1.0.7.1
+
+- 首屏使用宿主当前的界面主题，消除夜间模式打开时的白闪。保留 [1.0.7 入口](../releases/1.0.7/haohanyh-harness-enhance.plugin.js) 和 [1.0.7 页面包](dist/page-1.0.7.json)。
+- The frame uses the host theme before its first paint. Native controls follow later theme changes. No new permissions, API changes or data migration.
+- Plugin SHA-256 `4d403a20e0470d5092171494e99edd2239fa21e0156c42790e42a2711d34a765`
+- Page SHA-256 `70bda17f3d1f6a7db845ab1a77b6418eac659e083431eeda92afb5fe5af27c7c`
+
 ## 1.0.7
 
 - 七个页面迁入本目录，使用专用宿主 API 1.0.0 和按摘要校验的离线缓存。确认、授权、持久化与迁移保留在宿主。增强结构 1、浏览器助手 1.0.6 和协议 1 保持兼容。

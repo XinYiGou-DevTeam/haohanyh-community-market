@@ -47,6 +47,7 @@ test('retained Enhance versions reproduce the reviewed UTF-8 bytes, latest alone
   ['1.0.5.3', 'd8af5b1be29c067741a5e95c52f86b74df2efcef3d91f27a2f5a60222950a620'],
   ['1.0.6', '7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66'],
   ['1.0.7', '8e6701e7baa814d0084f2174614933c31397cb6c6143752def3983d0fa6d820e'],
+  ['1.0.7.1', '4d403a20e0470d5092171494e99edd2239fa21e0156c42790e42a2711d34a765'],
   ]
   const id = 'haohanyh-harness-enhance'
   const index = JSON.parse(readFileSync(new URL('../index.json', import.meta.url), 'utf8'))
@@ -72,8 +73,8 @@ test('Enhance archive verifies all releases, rejects rollback, overwrite and cha
   const {tmpdir} = await import('node:os')
   const {join} = await import('node:path')
   const latest = verify()
-  assert.equal(latest.version,'1.0.7')
-  assert.equal(latest.page.sha256,'072a1840ec9ec9973098dff5bcdaf2edfdd62cdd97eb5dc4c449f5a57451dc42')
+  assert.equal(latest.version,'1.0.7.1')
+  assert.equal(latest.page.sha256,'70bda17f3d1f6a7db845ab1a77b6418eac659e083431eeda92afb5fe5af27c7c')
   assert(higher('1.0.7.1','1.0.7'))
   assert(higher('1.0.8','1.0.7.10'))
   assert(!higher('1.0.7.0','1.0.7'))
@@ -94,6 +95,11 @@ test('Enhance archive verifies all releases, rejects rollback, overwrite and cha
   assert.throws(()=>verify(dir,latest.version))
   verify(dir,'2.0.0')
   assert.throws(()=>verify(dir,'2.0.0'),{code:'EEXIST'})
+  const prior = join(dir,'haohanyh-harness-enhance/dist/page-1.0.7.json')
+  const bytes = readFileSync(prior)
+  appendFileSync(prior, ' ')
+  assert.throws(()=>verify(dir))
+  writeFileSync(prior,bytes)
   appendFileSync(join(dir,'releases/1.0.5.3/haohanyh-harness-enhance.plugin.js'),' ')
   assert.throws(()=>verify(dir))
 })
@@ -105,7 +111,7 @@ test('page manifest rejects extra, missing, changed, remote, duplicate and trave
  const files=['page.js','page.css'].map(path=>({path,content:'中',size:3,sha256:createHash('sha256').update('中').digest('hex')}))
  const encode=value=>Buffer.from(JSON.stringify({...header,size:6,count:2,files,...value}))
  inspect(encode(),header)
- for(const change of [{count:3},{size:7},{entry:'missing'},{apiMin:'2.0.0'},{schema:2},{protocol:2},{page:'1.0.7.1'},{files:files.slice(1)},{files:[...files,files[0]]},...[{path:'../page.js'},{path:'https://example.org'},{path:'page.css'},{content:'改'},{size:1}].map(patch=>({files:[{...files[0],...patch},files[1]]}))]){
+ for(const change of [{count:3},{size:7},{entry:'missing'},{apiMin:'2.0.0'},{schema:2},{protocol:2},{page:'1.0.7.2'},{files:files.slice(1)},{files:[...files,files[0]]},...[{path:'../page.js'},{path:'https://example.org'},{path:'page.css'},{content:'改'},{size:1}].map(patch=>({files:[{...files[0],...patch},files[1]]}))]){
   assert.throws(()=>inspect(encode(change),header))
  }
 })

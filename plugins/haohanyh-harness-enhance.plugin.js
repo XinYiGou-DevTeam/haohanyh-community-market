@@ -3,9 +3,9 @@ definePlugin({
   id: 'haohanyh-harness-enhance',
   name: 'Haohanyh Harness增强',
   pageTitle: 'Harness增强',
-  version: '1.0.7',
-  enhancePage: '1.0.7',
-  description: '七个增强页面在隔离环境中运行，通过宿主 API 安全访问本地数据和浏览器助手。请先更新主程序。',
+  version: '1.0.7.1',
+  enhancePage: '1.0.7.1',
+  description: '增强页面从打开时就跟随界面主题，修复夜间模式白闪。通过宿主 API 安全访问本地数据和浏览器助手。请先更新主程序。',
   permissions: { enhance: true },
   renderPage(host) {
     const note = document.createElement('p')

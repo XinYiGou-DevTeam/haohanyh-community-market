@@ -24,17 +24,17 @@ export function verify(dir = root, next) {
   const name = id + '.plugin.js'
   const archive = (v) => 'releases/' + v + '/' + name
   const last = releases.at(-1)
-  assert.equal(last.version, '1.0.7')
-  assert.equal(releases.at(-2).version, '1.0.6')
+  assert.equal(last.version, '1.0.7.1')
+  assert.equal(releases.at(-2).version, '1.0.7')
+  assert.equal(releases.at(-2).page.sha256, '072a1840ec9ec9973098dff5bcdaf2edfdd62cdd97eb5dc4c449f5a57451dc42')
   assert.equal(
     releases.at(-2).sha256,
-    '7608ab328ef18eaee2940be096c1b2708e2e00df62935ad8be005aa497b63f66'
+    '8e6701e7baa814d0084f2174614933c31397cb6c6143752def3983d0fa6d820e'
   )
   assert.equal(last.schema, 1)
   assert.equal(last.migration, 'none')
-  assert.deepEqual(last.adds, ['isolatedPage'])
+  assert.deepEqual(last.adds, [])
   assert.equal(last.companion, 'extensions+automation')
-  verifyPage(dir, last)
   let previous
   for (const row of releases) {
     assert(numeric.test(row.version) && (!previous || higher(row.version, previous)))
@@ -44,6 +44,7 @@ export function verify(dir = root, next) {
     assert.equal(item.version, row.version)
     assert.equal(item.sha256, row.sha256)
     assert(Array.isArray(row.adds) && row.changes && row.migration && Number.isInteger(row.schema))
+    if (compareVersions(row.version, '1.0.7') >= 0) verifyPage(dir, row, row === last)
     if (row === last) {
       assert.deepEqual(listed[0], item)
       if (next !== undefined) {

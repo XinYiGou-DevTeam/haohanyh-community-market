@@ -205,9 +205,12 @@ export function initialize(mount: (tab?: EnhanceTab) => void) {
     if (data.views && data.api === api) {
       const next: PageViews = data.views
       const { theme, locale } = next.preferences
-      document.body.className = theme
-      document.body.toggleAttribute('data-ds-dark-theme', theme === 'dark')
-      document.documentElement.lang = locale
+      const { documentElement, body } = document
+      documentElement.style.colorScheme = theme
+      documentElement.lang = locale
+      body.classList.toggle('dark', theme === 'dark')
+      body.classList.toggle('light', theme === 'light')
+      body.toggleAttribute('data-ds-dark-theme', theme === 'dark')
       // Preserve array identities across unrelated store changes, including preview scans.
       const old = view.getState()
       for (const k of Object.keys(next) as (keyof PageViews)[]) {

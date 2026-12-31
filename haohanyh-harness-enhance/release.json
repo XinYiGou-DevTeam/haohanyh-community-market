@@ -1,7 +1,7 @@
 {
   "id": "haohanyh-harness-enhance",
-  "release": "1.0.7",
-  "page": "1.0.7",
+  "release": "1.0.7.1",
+  "page": "1.0.7.1",
   "apiMin": "1.0.0",
   "apiMax": "2.0.0",
   "schema": 1,

@@ -1,3 +1,4 @@
+import { compareVersions } from './compareVersions.mjs'
 import { parse } from 'acorn'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -43,8 +44,11 @@ export function describe(bytes, id, author, names) {
   const plugin = fields(calls[0].arguments[0])
   assert(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && plugin.id?.value === id, '文件名必须与插件 ID 一致')
   if (id === 'haohanyh-harness-enhance') {
-    if (plugin.enhancePage || plugin.version?.value === '1.0.7') {
+    assert.match(plugin.version?.value, /^\d+\.\d+\.\d+(?:\.\d+)?$/)
+    if (compareVersions(plugin.version.value, '1.0.7') >= 0) {
       assert.equal(plugin.enhancePage?.value, plugin.version.value)
+    } else {
+      assert(!plugin.enhancePage)
     }
     const permissions = fields(plugin.permissions)
     assert.deepEqual(Object.keys(permissions), ['enhance'])
