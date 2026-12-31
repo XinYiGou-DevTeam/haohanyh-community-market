@@ -2,7 +2,7 @@
 
 Haohanyh Harness 官方制作的开放插件市场，为每位使用用户提供非凡能力
 
-[试用插件](#第一次安装) · [Harness增强](#harness增强) · [制作插件](docs/create.md) · [提交插件](CONTRIBUTING.md) · [接口与权限](docs/api.md) · [查看市场索引](index.json)
+[试用插件](#第一次安装) · [Harness增强](#harness增强) · [制作插件](docs/create.md) · [独立发布与提交范本](docs/submission.md) · [统一插件规范](docs/plugin-spec.md) · [社区投稿](CONTRIBUTING.md) · [接口与权限](docs/api.md) · [查看市场索引](index.json)
 
 ## 第一次安装
 
@@ -55,6 +55,12 @@ Update the host first, then install or update Harness Enhance from the market. F
 
 ## 制作与投稿
 
-开发者可用 [制作教程](docs/create.md) 从单页模板创建自己的插件，运行 `npm run index` 生成索引，再按 [投稿指南](CONTRIBUTING.md) 提交 Pull Request。遇到问题可[提交 Issue](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/issues/new)，请删去凭据、私人文本和本机目录信息。
+从[制作教程](docs/create.md)开始，按[统一插件规范（草案）](docs/plugin-spec.md)准备插件。**发布时把源码、编译产物和配套资源一起提交到 GitHub**，详见[工程目录与复核步骤](docs/submission.md#提交需要构建的插件)。普通插件通过一个 `.plugin.js` 入口安装。Harness 不会自动扫描 GitHub 仓库，按希望用户发现插件的方式选择发布渠道。
+
+- **独立插件**可直接分享 [GitHub 脚本直链](docs/submission.md#发布独立插件)，用户在「添加插件」检查安装。
+- **独立市场**可发布[自定义索引](docs/submission.md#发布独立市场)，用户在「管理来源」加载。一个市场可收录不同仓库的插件，单个插件也可自带索引。
+- **默认社区市场**按[投稿指南](CONTRIBUTING.md)提交完整工程、安装入口、署名和生成的索引，审核合并后在默认来源展示。
+
+可复制[市场和插件提交信息范本](docs/submission.md#提交信息范本)。遇到问题可[提交 Issue](https://github.com/XinYiGou-DevTeam/haohanyh-community-market/issues/new)，请删去凭据、私人文本和本机目录信息。
 
 本仓库采用 [MIT 许可证](LICENSE)。

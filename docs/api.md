@@ -1,10 +1,10 @@
 # Haohanyh Harness 插件接口与权限
 
-[制作教程](create.md) · [投稿指南](../CONTRIBUTING.md) · [客户端接口源码](https://github.com/XinYiGou-DevTeam/haohanyh-harness/tree/main/src/services/plugins)
+[统一插件规范（草案）](plugin-spec.md) · [制作教程](create.md) · [独立发布与提交范本](submission.md) · [社区投稿](../CONTRIBUTING.md) · [客户端接口源码](https://github.com/XinYiGou-DevTeam/haohanyh-harness/tree/main/src/services/plugins)
 
 ## 最小插件
 
-使用单个普通 UTF-8 脚本，注册同步完成。每个隔离实例只调用一次 `definePlugin`。安装探测也会执行脚本顶层，禁止在顶层依赖宿主能力。仅将函数交给沙箱，描述和数据使用普通 JSON。以下接口按本项目契约实现，未声明与其他 Harness 插件格式兼容。
+普通插件使用单个 UTF-8 脚本作为安装入口。工程可以包含多个文件，发布时按[发行文件提交要求](plugin-spec.md#发行文件提交要求)附源码、编译产物和资源。每个隔离实例同步调用一次 `definePlugin`。安装探测也会执行脚本顶层，禁止在顶层依赖宿主能力。仅将函数交给沙箱，描述和数据使用普通 JSON。以下接口按本项目契约实现，未声明与其他 Harness 插件格式兼容。
 
 ```js
 definePlugin({
@@ -21,6 +21,8 @@ definePlugin({
 - 每个工具提供 `name`、`description`、`inputSchema` 和 `run(args, host)`。`requiresWorkspace` 缺省继承是否申请文件权限，显式 `false` 只影响工具是否可声明。根 schema 必须是含 `properties` 的 object。支持 object、array、string、boolean、integer、number。对象可设置 `required` 和 `additionalProperties: false`，宿主总是拒绝额外参数。数组需 `items`，可用 `minItems/maxItems`。字符串支持 `minLength/maxLength`，数值支持 `minimum/maximum`，标量可带最多 64 个唯一枚举值。拒绝引用、组合及未支持的字段。
 - `run` 可返回字符串或 `{text, data?, card?: {width, height}}`，也可返回 Promise。模型只接收工具文本。`renderCard(result, host)` 使用 `result.data` 在当前 iframe 绘制。无绘制函数、无效尺寸或绘制失败时仍显示文本。只用 DOM 的 `textContent` 展示不可信数据。卡片可读当次结果、配置、主题、语言，可调整尺寸，不能使用文件、网络、存储、模型和草稿接口。离开视口会销毁，重新进入会重建。接触工作区的结果只在原会话仍绑定且获准访问原目录时动态绘制，其他情况下保留静态历史。
 - `config` 为字段数组，每项提供唯一 `key`、`label`（最长 100）、`type` 和合法 `default`。`text` 最长 2,048，`number` 可设 `min/max`，范围在 ±10¹² 内，`boolean` 用布尔值，`select` 提供 `options`，最多 64 个互异非空字符串，单项最多 128。更新后已失效的值回退到新默认值。文件安装依 ID 与摘要区分，远程按 ID 与规范化来源区分。
+
+版本更新可选填 `minVersion`，用于指定可继续使用的插件版本下限。其比较规则、来源切换和摘要更新见[版本与更新](plugin-spec.md#版本与更新)。
 
 ## 独立页面与官方增强权限
 
